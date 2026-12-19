@@ -22,3 +22,13 @@ Steady slip from the start is not detectable. Detection at half speed was 14 of 
 All results are simulation results.
 
 IMU-only baseline uses bias estimated from the first 5 s. Primary metric = error per metre travelled, with distance completed. Secondary = fraction of time error > 0.5 m. Trials 0 to 9 were used only to check the script. The 100-trial run uses trials 0 to 99. Slip range 0.7 to 0.9, thresholds and the 10 percent rule are not changed after seeing results.
+
+## Version 2 design (written BEFORE any v2 code)
+v1 is frozen: trials 0-99, results/trials_v1.csv, results/calibration_v1.png, git tag v1.
+v1 finding: with side-wall ToF only, nothing observes progress along the tunnel, so slip error is invisible, confidence is late and miscalibrated below 0.8, and stop is a dead end.
+v2 changes: (1) encoder scale factor (slip) as an EKF state; (2) a second speed source that does not drive (idler wheel encoder) so steady slip is observable; (3) landmarks as absolute along-track fixes; (4) behaviour ladder: slow, tag findings low-confidence, seek a landmark, stop only as a last resort.
+Data sets: development = trials 100-199 (tuning allowed); final = trials 200-299 (run once, no tuning). Trials 0-99 are never used for tuning.
+Scenarios for development and final sets: even trial numbers = slip onset at a random time (15-45 s); odd trial numbers = steady slip from t=0; slip level 0.7-0.9 in both. v1 is re-run on the same scenarios for a fair comparison.
+Primary metrics on the final set: share of time with error > 0.5 m; distance completed; share of trials with final error > 0.5 m. Calibration: gap between reported confidence and the observed fraction right, in each bin with at least 200 samples.
+Success rule: v2 counts as better only if the paired 95 percent interval for share of time with error > 0.5 m excludes zero in v2's favour on the final set, and v2 completes no more than 10 percent less distance than v1. Otherwise we report that v2 did not help.
+Everything is simulation. Idler-wheel noise values and landmark positions are assumptions, chosen before running the development set.
