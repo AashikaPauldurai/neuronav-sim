@@ -32,3 +32,5 @@ Scenarios for development and final sets: even trial numbers = slip onset at a r
 Primary metrics on the final set: share of time with error > 0.5 m; distance completed; share of trials with final error > 0.5 m. Calibration: gap between reported confidence and the observed fraction right, in each bin with at least 200 samples.
 Success rule: v2 counts as better only if the paired 95 percent interval for share of time with error > 0.5 m excludes zero in v2's favour on the final set, and v2 completes no more than 10 percent less distance than v1. Otherwise we report that v2 did not help.
 Everything is simulation. Idler-wheel noise values and landmark positions are assumptions, chosen before running the development set.
+
+Clarification written before the development run: v1 in the success rule means the full frozen v1 NeuroNav (EKF + slip logic + behaviour). The plain v1 EKF is reported as an extra row. The v2 smoke test uses development trials 100-109 only.
