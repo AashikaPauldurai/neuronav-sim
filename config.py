@@ -38,3 +38,8 @@ SLIP_UNCERTAINTY_FRAC = 0.1    # assume up to 10% distance error after a slip fl
 IDLER_RADIUS = 0.02
 IDLER_TICKS_PER_REV = 360
 IDLER_SCALE_STD = 0.01      # fixed per-trial scale error, 1 percent
+
+# EKF v2 (fixed before the development run)
+EKF2_Q_K = 1e-5            # random-walk variance of the slip scale per step
+EKF2_P0_K = 1e-2           # starting variance of the slip scale
+EKF2_R_IDLER = (2e-4) ** 2  # idler distance noise per step, m^2 (assumption)
