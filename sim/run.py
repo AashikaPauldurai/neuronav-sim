@@ -9,10 +9,8 @@ def drive(tunnel, v, turn_rate, duration, dt, wheel_base, seed,
           noise=True, slip=1.0, controller=None):
     """Drive and store the TRUE state and the NOISY sensor readings.
     slip: a number or a function of time t. 1.0 = no slip.
-    controller: None = fixed speed v. Otherwise a function
-        controller(i, out) -> speed scale (0 to 1), called before step i,
-        where out holds all readings stored so far (rows 0 to i-1).
-    The robot never sees the true state, only what is in out."""
+    controller: None = fixed speed v. Otherwise controller(i, out) -> speed scale,
+        called before step i with the readings stored so far (rows 0 to i-1)."""
     rng = make_rng(seed)
     robot = Robot()
     n = int(round(duration / dt))
@@ -32,8 +30,13 @@ def drive(tunnel, v, turn_rate, duration, dt, wheel_base, seed,
     enc_l = Encoder(config.WHEEL_RADIUS, config.TICKS_PER_REV)
     enc_r = Encoder(config.WHEEL_RADIUS, config.TICKS_PER_REV)
 
+    # v2 idler: its own random stream, so v1 draws are unchanged
+    idler_rng = make_rng(seed + 777)
+    idler_scale = 1.0 + (idler_rng.normal(0.0, config.IDLER_SCALE_STD) if noise else 0.0)
+    idler = Encoder(config.IDLER_RADIUS, config.IDLER_TICKS_PER_REV)
+
     keys = ["t", "x", "y", "heading", "gyro", "acc", "enc_l", "enc_r",
-            "tof_left", "tof_right", "slip", "scale"]
+            "tof_left", "tof_right", "slip", "scale", "idler"]
     out = {k: np.zeros(n) for k in keys}
 
     prev_speed = v
@@ -60,6 +63,7 @@ def drive(tunnel, v, turn_rate, duration, dt, wheel_base, seed,
         out["acc"][i] = acc.read(true_acc)
         out["enc_l"][i] = enc_l.read(v_left * dt)
         out["enc_r"][i] = enc_r.read(v_right * dt)
+        out["idler"][i] = idler.read(true_speed * dt * idler_scale)
         out["tof_left"][i] = tof_l.read(tunnel.tof(robot.x, robot.y, robot.heading, np.pi / 2))
         out["tof_right"][i] = tof_r.read(tunnel.tof(robot.x, robot.y, robot.heading, -np.pi / 2))
 

@@ -34,3 +34,7 @@ ACC_NOISE_STD = 0.028
 ACC_BIAS_STD = 0.05
 # Slip handling (decided before experiments)
 SLIP_UNCERTAINTY_FRAC = 0.1    # assume up to 10% distance error after a slip flag
+# Idler wheel (v2): free-rolling, measures true distance, with assumed errors
+IDLER_RADIUS = 0.02
+IDLER_TICKS_PER_REV = 360
+IDLER_SCALE_STD = 0.01      # fixed per-trial scale error, 1 percent
