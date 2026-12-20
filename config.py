@@ -43,3 +43,6 @@ IDLER_SCALE_STD = 0.01      # fixed per-trial scale error, 1 percent
 EKF2_Q_K = 1e-5            # random-walk variance of the slip scale per step
 EKF2_P0_K = 1e-2           # starting variance of the slip scale
 EKF2_R_IDLER = (2e-4) ** 2  # idler distance noise per step, m^2 (assumption)
+
+LANDMARK_FIX_STD = 0.05
+LANDMARK_NIS_LIMIT = 6.63

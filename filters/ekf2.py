@@ -76,3 +76,17 @@ class EKF2:
         self.x = self.x + (K * residual).ravel()
         self.P = (np.eye(6) - K @ H) @ self.P
         return residual, S
+
+    def update_landmark(self, z, R):
+        """Landmark fix of the along-tunnel position x (straight tunnel only).
+        z: measured x (m). R: fix noise variance (m^2).
+        The fix is always applied. Returns (residual, S, nis)."""
+        H = np.zeros((1, 6))
+        H[0, 0] = 1.0
+        residual = z - self.x[0]
+        S = (H @ self.P @ H.T)[0, 0] + R
+        nis = residual ** 2 / S
+        K = (self.P @ H.T) / S
+        self.x = self.x + (K * residual).ravel()
+        self.P = (np.eye(6) - K @ H) @ self.P
+        return residual, S, nis
