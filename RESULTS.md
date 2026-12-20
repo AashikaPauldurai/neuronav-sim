@@ -47,7 +47,6 @@ One run, slip 0.8 from 20 s. True distance 4.997 m, encoder-only error 0.991 m, 
 
 Idler healthy. v1: final error above 0.5 m in 100 of 100 trials, time with error above 0.5 m 0.591 +/- 0.054, distance 13.5 m. v2: 0 of 100 trials, time 0.000, distance 15.4 m. Paired difference -0.591 +/- 0.054. v2 confidence stayed at 1.000 in all samples, so v2 calibration is untested. This set is now used up.
 
-Idler-freeze test (dev trials 100-199): see README for the exact wording. v2 confidence did not drop after the idler froze, and 93 percent of post-failure high-confidence samples had error above 0.5 m.
 
 ## Status
 
