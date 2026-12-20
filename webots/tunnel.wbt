@@ -1,0 +1,43 @@
+#VRML_SIM R2027a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/appearances/protos/Parquetry.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.41118714181464927 -0.4144735001002521 0.8118724358672031 4.513273457616892
+  position 0.44249331124010827 3.2999159952847172 5.3229768098177805
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Solid {
+  translation 0 0.5 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+      }
+      geometry Box {
+        size 6 0.02 0.1
+      }
+    }
+  ]
+  name "wall_left"
+}
+RectangleArena {
+  floorSize 6 1
+  floorAppearance Parquetry {
+    type "dark strip"
+  }
+  wallHeight 0.5
+}
+E-puck {
+  translation -2.5 0 0
+  controller "neuronav_logger"
+  supervisor TRUE
+}
