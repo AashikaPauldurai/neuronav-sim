@@ -1,0 +1,24 @@
+﻿done 10 of 100
+done 20 of 100
+done 30 of 100
+done 40 of 100
+done 50 of 100
+done 60 of 100
+done 70 of 100
+done 80 of 100
+done 90 of 100
+done 100 of 100
+
+TABLE 1 (per fix)
+condition              final err | trials>0.5 m | time err>0.5 m | fixes/trial | fixes NIS>6.63 | median NIS
+baseline                  0.084       0 of 100        0.000          2.00           0.110            1.32
+extra +5% scale           0.429      27 of 100        0.079          2.00           0.970           36.92
+fault: reads 20% low      1.090      97 of 100        0.309          2.00           0.570           12.75
+
+TABLE 2 (per trial)
+condition              trials flagged | wrong trials | wrong NOT flagged (missed) | right AND flagged
+baseline                   18 of 100          0             0 of 0                      18 of 100
+extra +5% scale            99 of 100         27             0 of 27                     72 of 73
+fault: reads 20% low       92 of 100         97             8 of 97                      3 of 3
+
+FAULT only: trials with at least one fix after the fault = 95 | flagged among them = 90
