@@ -1,0 +1,16 @@
+﻿done 10 of 100
+done 20 of 100
+done 30 of 100
+done 40 of 100
+done 50 of 100
+done 60 of 100
+done 70 of 100
+done 80 of 100
+done 90 of 100
+done 100 of 100
+
+condition              mean final err | trials > 0.5 m | time err>0.5 m | mean min conf | mean end conf
+baseline                    0.143          0 of 100        0.000          1.000         1.000
+extra +3% scale             0.446         39 of 100        0.080          1.000         1.000
+extra +5% scale             0.750         88 of 100        0.320          1.000         1.000
+fault: reads 20% low        1.479         99 of 100        0.335          1.000         1.000
