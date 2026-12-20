@@ -1,0 +1,15 @@
+﻿done 10 of 100
+done 20 of 100
+done 30 of 100
+done 40 of 100
+done 50 of 100
+done 60 of 100
+done 70 of 100
+done 80 of 100
+done 90 of 100
+done 100 of 100
+
+condition              final err | trials>0.5 m | time err>0.5 m | fixes/trial | fixes NIS>6.63 | median NIS
+baseline                  0.084       0 of 100        0.000          2.00           0.110            1.32
+extra +5% scale           0.429      27 of 100        0.079          2.00           0.970           36.92
+fault: reads 20% low      1.090      97 of 100        0.309          2.00           0.570           12.75
