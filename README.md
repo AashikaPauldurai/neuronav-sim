@@ -55,3 +55,7 @@ v3 landmark design (written before building): landmarks at 6, 12 and 18 m along 
 v3 rule (written before building): a landmark fix is always applied to the filter (accept). The normalised innovation squared (NIS) is also recorded. NIS above 6.63 counts as a disagreement, and the confidence logic will use it in a later step. Fix noise variance = 0.05 squared. Tested on development trials 100-199 only.
 
 v3 per-trial measures (written before running, dev trials 100-199 only): a trial is flagged if any landmark fix has NIS above 6.63. Reported per condition: share of trials flagged; among trials with final error above 0.5 m, the share NOT flagged (missed); among trials with final error below 0.5 m, the share flagged (false alarms). For the idler-fault condition, detection counts only fixes after the fault time. The NIS limit 6.63 is not changed. Observed before this step: 11 percent of baseline fixes exceeded 6.63 (honest filter would give about 1 percent), so the filter is somewhat overconfident.
+
+![v2 steady slip, trial 101](results/neuronav_v2_trial101.gif)
+
+![Webots run, injected slip](results/webots_live.png)
